@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Location & Availability</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.app{width:390px;height:844px;background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.scroll{flex:1;overflow-y:auto;padding:0 20px 24px}
+.hdr{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;min-height:64px}.hdr h1{flex:1;margin:0;font-size:18px;font-weight:700;text-align:center}.sp44{width:44px;flex:none}
+.ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}.ib.wh{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:40px;height:40px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ic.s{width:16px;height:16px}.ic.l{width:28px;height:28px}.ic.f{fill:currentColor}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;background:#15803D;color:#fff;font-weight:600;font-size:16px;width:100%;flex:1}.btn.out{background:#fff;color:#15803D;border:1.5px solid #15803D}.btn.ghost{background:#fff;color:#111827;border:1.5px solid #D1D5DB}.btn.sm{height:36px;font-size:13px;border-radius:9px;flex:none;width:auto;padding:0 14px}
+.foot{padding:12px 20px 20px;border-top:1px solid #EEF0F2;background:#fff;display:flex;gap:12px;align-items:center}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 6px 12px;border-top:1px solid #E5E7EB;background:#fff}.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:#4B5563;min-height:48px}.nav a.on{color:#15803D;font-weight:700}.nav .fab{width:50px;height:50px;border-radius:25px;background:#15803D;color:#fff;margin:auto;min-height:0}
+.card{border:1px solid #E5E7EB;border-radius:14px;background:#fff}.row{display:flex;align-items:center;gap:12px}.col{display:flex;flex-direction:column}.grow{flex:1;min-width:0}
+.muted{color:#4B5563}.sm{font-size:13px}.xs{font-size:12px}.b{font-weight:700}.g{color:#15803D}.amber{color:#B45309}
+.h2{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}.h2 a,.lnk{color:#15803D;font-size:13px;font-weight:600}
+.tabs{display:flex;border-bottom:1px solid #E5E7EB}.tab{flex:1;text-align:center;padding:12px 4px;font-size:14px;color:#4B5563;border-bottom:2.5px solid transparent;min-height:44px}.tab.on{color:#15803D;font-weight:700;border-bottom-color:#15803D}
+.seg{display:flex;background:#F3F4F6;border-radius:12px;padding:4px}.seg a,.seg button{flex:1;text-align:center;padding:9px;border-radius:9px;font-size:14px;color:#374151}.seg .on{background:#15803D;color:#fff;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}.pb{background:#DBEAFE;color:#1E40AF}.pg{background:#DCFCE7;color:#166534}.py{background:#FEF3C7;color:#92400E}.pp{background:#EDE9FE;color:#5B21B6}.pk{background:#F3F4F6;color:#374151}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:13px;background:#fff;white-space:nowrap;flex:none}.chip.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:600}
+.ph{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);flex:none;overflow:hidden}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.field{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid #D1D5DB;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;width:100%;color:#111827}.field input,.field select,.field textarea{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0;color:inherit}.field textarea{resize:none;padding:12px 0;height:84px}
+.lbl{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}.req{color:#B91C1C}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:90px;border:1.5px solid #E5E7EB;border-radius:14px;font-size:13px;background:#fff;position:relative}.tile.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:700}
+.tick{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:11px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.sw{width:46px;height:28px;border-radius:14px;background:#D1D5DB;position:relative;flex:none}.sw::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#fff}.sw.on{background:#15803D}.sw.on::after{left:22px}
+.steps{display:flex;gap:6px;justify-content:center;padding:0 0 12px}.steps i{width:48px;height:4px;border-radius:2px;background:#E5E7EB}.steps i.on{background:#15803D}
+.qa{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500}.qa span.q{width:60px;height:60px;border-radius:16px;background:#ECFDF3;color:#15803D;display:flex;align-items:center;justify-content:center}
+.sport{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;flex:none;width:64px}.sport span.q{width:52px;height:52px;border-radius:26px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#15803D}
+.sep{height:1px;background:#E5E7EB;margin:14px 0}.star{color:#D97706}
+.box{width:22px;height:22px;border-radius:6px;border:1.5px solid #9CA3AF;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.box.on{background:#15803D;border-color:#15803D}
+.radio{width:22px;height:22px;border-radius:11px;border:1.5px solid #9CA3AF;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.radio.on{background:#15803D;border-color:#15803D}
+.sheet{background:#fff;border-radius:22px 22px 0 0;margin-top:-22px;position:relative;padding:18px 20px 0}
+.over{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between}
+.lvl{min-width:132px;height:36px;border:1px solid #D1D5DB;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px;font-size:13px;background:#fff;color:#374151}.lvl.on{background:#ECFDF3;border-color:#BBF7D0;color:#15803D;font-weight:600}.lvl:disabled{color:#9CA3AF;background:#F9FAFB}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid #EEF0F2;text-align:left;min-height:56px}
+.icn{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<div class="app">
+<div class="hdr"><a class="ib" href="SportsSkill.dc.html" aria-label="Back"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><h1></h1><span class="sp44"></span></div>
+<div class="scroll"><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i class=""></i></div><h1 style="margin:6px 0 4px;font-size:23px;font-weight:800;text-align:center">Location &amp; Availability</h1><p class="sm muted" style="margin:0 0 16px;text-align:center">Help us show nearby players, events and venues</p>
+ <div class="card row" style="padding:14px"><span class="av" style="width:40px;height:40px;background:#DCFCE7;color:#15803D"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div class="grow"><div class="sm b">Your Location</div><div class="xs muted">{{loc}}</div></div><button class="btn sm out" onClick="{{toggleLoc}}">{{locBtn}}</button></div>
+ <sc-if value="{{picking}}" hint-placeholder-val="{{ false }}"><div class="col" style="gap:8px;margin-top:10px"><sc-for list="{{locs}}" as="x" hint-placeholder-count="3"><button class="chip {{x.cls}}" style="height:44px" onClick="{{x.pick}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> {{x.label}}</button></sc-for></div></sc-if>
+ <div class="row" style="margin-top:20px"><span class="grow b">Search Radius</span><span class="b g">{{radius}}</span></div>
+ <div style="position:relative;margin-top:10px"><div style="position:absolute;left:22px;right:22px;top:7px;height:4px;border-radius:2px;background:#E5E7EB"></div><div style="position:absolute;left:22px;top:7px;height:4px;border-radius:2px;background:#15803D;width:{{fill}}"></div><div class="row" style="justify-content:space-between;position:relative"><button class="col xs" style="align-items:center;gap:6px;min-width:44px;min-height:44px;color:{{rc0}};font-weight:{{rw0}}" onClick="{{rp0}}"><i style="width:16px;height:16px;border-radius:8px;background:{{rb0}};border:2px solid #fff;box-shadow:0 0 0 1px #9CA3AF"></i>2 km</button><button class="col xs" style="align-items:center;gap:6px;min-width:44px;min-height:44px;color:{{rc1}};font-weight:{{rw1}}" onClick="{{rp1}}"><i style="width:16px;height:16px;border-radius:8px;background:{{rb1}};border:2px solid #fff;box-shadow:0 0 0 1px #9CA3AF"></i>5 km</button><button class="col xs" style="align-items:center;gap:6px;min-width:44px;min-height:44px;color:{{rc2}};font-weight:{{rw2}}" onClick="{{rp2}}"><i style="width:16px;height:16px;border-radius:8px;background:{{rb2}};border:2px solid #fff;box-shadow:0 0 0 1px #9CA3AF"></i>10 km</button><button class="col xs" style="align-items:center;gap:6px;min-width:44px;min-height:44px;color:{{rc3}};font-weight:{{rw3}}" onClick="{{rp3}}"><i style="width:16px;height:16px;border-radius:8px;background:{{rb3}};border:2px solid #fff;box-shadow:0 0 0 1px #9CA3AF"></i>20 km</button><button class="col xs" style="align-items:center;gap:6px;min-width:44px;min-height:44px;color:{{rc4}};font-weight:{{rw4}}" onClick="{{rp4}}"><i style="width:16px;height:16px;border-radius:8px;background:{{rb4}};border:2px solid #fff;box-shadow:0 0 0 1px #9CA3AF"></i>50 km</button></div></div>
+ <div class="h2">Your Availability <span class="xs muted" style="font-weight:400">Typical times</span></div>
+ <button class="srow" style="padding:10px 0;min-height:48px" onClick="{{ap0}}"><span class="muted"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a7 7 0 0114 0M12 4v4M4.5 9.5l2 2M19.5 9.5l-2 2M2 18h20"/></svg></span><span class="grow sm" style="font-weight:500">Early Morning (4 AM – 7 AM)</span><span class="box {{ac0}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><button class="srow" style="padding:10px 0;min-height:48px" onClick="{{ap1}}"><span class="muted"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="grow sm" style="font-weight:500">Morning (7 AM – 12 PM)</span><span class="box {{ac1}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><button class="srow" style="padding:10px 0;min-height:48px" onClick="{{ap2}}"><span class="muted"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="grow sm" style="font-weight:500">Afternoon (12 PM – 4 PM)</span><span class="box {{ac2}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><button class="srow" style="padding:10px 0;min-height:48px" onClick="{{ap3}}"><span class="muted"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18a7 7 0 0114 0M12 4v4M4.5 9.5l2 2M19.5 9.5l-2 2M2 18h20"/></svg></span><span class="grow sm" style="font-weight:500">Evening (4 PM – 8 PM)</span><span class="box {{ac3}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><button class="srow" style="padding:10px 0;min-height:48px" onClick="{{ap4}}"><span class="muted"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 119.5 4a6.5 6.5 0 0010.5 10.5z"/></svg></span><span class="grow sm" style="font-weight:500">Night (8 PM – 12 AM)</span><span class="box {{ac4}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button><button class="srow" style="padding:10px 0;min-height:48px" onClick="{{ap5}}"><span class="muted"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="grow sm" style="font-weight:500">Weekends</span><span class="box {{ac5}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span></button>
+</div>
+<div class="foot"><a class="btn" href="SocialLinks.dc.html">Continue</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { r: 2, loc: 0, picking: false, on: [true, false, false, true, false, true] }; }
+renderVals() {
+ const s = this.state, R = ["2 km", "5 km", "10 km", "20 km", "50 km"], locs = ["Indiranagar, Bengaluru", "Koramangala, Bengaluru", "HSR Layout, Bengaluru"];
+ const v = { radius: R[s.r], fill: (s.r * 25) + '%', loc: locs[s.loc], picking: s.picking, locBtn: s.picking ? 'Done' : 'Change', toggleLoc: () => this.setState({ picking: !s.picking }),
+  locs: locs.map((l, i) => ({ label: l, cls: s.loc === i ? 'on' : '', pick: () => this.setState({ loc: i, picking: false }) })) };
+ R.forEach((r, i) => { const on = s.r === i; v['rp' + i] = () => this.setState({ r: i }); v['rb' + i] = i <= s.r ? '#15803D' : '#D1D5DB'; v['rc' + i] = on ? '#15803D' : '#4B5563'; v['rw' + i] = on ? 700 : 400; });
+ s.on.forEach((x, i) => { v['ac' + i] = x ? 'on' : ''; v['ap' + i] = () => { const n = s.on.slice(); n[i] = !n[i]; this.setState({ on: n }); }; });
+ return v;
+}
+}
+</script>
+</body>
+</html>
