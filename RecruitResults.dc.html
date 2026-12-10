@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recruit · Sunday XI</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.app{width:390px;height:844px;background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.scroll{flex:1;overflow-y:auto;padding:0 20px 24px}
+.hdr{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;min-height:64px}.hdr h1{flex:1;margin:0;font-size:18px;font-weight:700;text-align:center}.sp44{width:44px;flex:none}
+.ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}.ib.wh{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:40px;height:40px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ic.s{width:16px;height:16px}.ic.l{width:28px;height:28px}.ic.f{fill:currentColor}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;background:#15803D;color:#fff;font-weight:600;font-size:16px;width:100%;flex:1}.btn.out{background:#fff;color:#15803D;border:1.5px solid #15803D}.btn.ghost{background:#fff;color:#111827;border:1.5px solid #D1D5DB}.btn.sm{height:36px;font-size:13px;border-radius:9px;flex:none;width:auto;padding:0 14px}
+.foot{padding:12px 20px 20px;border-top:1px solid #EEF0F2;background:#fff;display:flex;gap:12px;align-items:center}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 6px 12px;border-top:1px solid #E5E7EB;background:#fff}.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:#4B5563;min-height:48px}.nav a.on{color:#15803D;font-weight:700}.nav .fab{width:50px;height:50px;border-radius:25px;background:#15803D;color:#fff;margin:auto;min-height:0}
+.card{border:1px solid #E5E7EB;border-radius:14px;background:#fff}.row{display:flex;align-items:center;gap:12px}.col{display:flex;flex-direction:column}.grow{flex:1;min-width:0}
+.muted{color:#4B5563}.sm{font-size:13px}.xs{font-size:12px}.b{font-weight:700}.g{color:#15803D}.amber{color:#B45309}
+.h2{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}.h2 a,.lnk{color:#15803D;font-size:13px;font-weight:600}
+.tabs{display:flex;border-bottom:1px solid #E5E7EB}.tab{flex:1;text-align:center;padding:12px 4px;font-size:14px;color:#4B5563;border-bottom:2.5px solid transparent;min-height:44px}.tab.on{color:#15803D;font-weight:700;border-bottom-color:#15803D}
+.seg{display:flex;background:#F3F4F6;border-radius:12px;padding:4px}.seg a,.seg button{flex:1;text-align:center;padding:9px;border-radius:9px;font-size:14px;color:#374151}.seg .on{background:#15803D;color:#fff;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}.pb{background:#DBEAFE;color:#1E40AF}.pg{background:#DCFCE7;color:#166534}.py{background:#FEF3C7;color:#92400E}.pp{background:#EDE9FE;color:#5B21B6}.pk{background:#F3F4F6;color:#374151}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.chips::-webkit-scrollbar{display:none}.chips{scrollbar-width:none}.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:13px;background:#fff;white-space:nowrap;flex:none}.chip.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:600}
+.ph{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);flex:none;overflow:hidden}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.field{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid #D1D5DB;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;width:100%;color:#111827}.field input,.field select,.field textarea{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0;color:inherit}.field textarea{resize:none;padding:12px 0;height:84px}
+.lbl{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}.req{color:#B91C1C}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:90px;border:1.5px solid #E5E7EB;border-radius:14px;font-size:13px;background:#fff;position:relative}.tile.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:700}
+.tick{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:11px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.sw{width:46px;height:28px;border-radius:14px;background:#D1D5DB;position:relative;flex:none}.sw::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#fff}.sw.on{background:#15803D}.sw.on::after{left:22px}
+.steps{display:flex;gap:6px;justify-content:center;padding:0 0 12px}.steps i{width:48px;height:4px;border-radius:2px;background:#E5E7EB}.steps i.on{background:#15803D}
+.nav .mapc{gap:3px;margin-top:-26px;color:#15803D;font-weight:700;min-height:0}.nav .mapc.on span:last-child{text-decoration:underline;text-underline-offset:3px}
+.mapo{position:relative;width:60px;height:60px;border-radius:30px;background:linear-gradient(140deg,#22C55E,#15803D 70%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(21,128,61,.35);border:4px solid #fff}
+.mapo .ic{width:26px;height:26px}.pulse{position:absolute;inset:-5px;border-radius:50%;border:2px solid #22C55E;animation:pl 1.8s ease-out infinite;pointer-events:none}
+@keyframes pl{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.4);opacity:0}}@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5}}
+.mbadge{position:absolute;top:-7px;right:-12px;background:#DC2626;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;border-radius:8px;padding:2px 5px;border:2px solid #fff}
+.qa{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500}.qa span.q{width:60px;height:60px;border-radius:16px;background:#ECFDF3;color:#15803D;display:flex;align-items:center;justify-content:center}
+.sport{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;flex:none;width:64px}.sport span.q{width:52px;height:52px;border-radius:26px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#15803D}
+.sep{height:1px;background:#E5E7EB;margin:14px 0}.star{color:#D97706}
+.box{width:22px;height:22px;border-radius:6px;border:1.5px solid #9CA3AF;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.box.on{background:#15803D;border-color:#15803D}
+.radio{width:22px;height:22px;border-radius:11px;border:1.5px solid #9CA3AF;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.radio.on{background:#15803D;border-color:#15803D}
+.sheet{background:#fff;border-radius:22px 22px 0 0;margin-top:-22px;position:relative;padding:18px 20px 0}
+.over{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between}
+.lvl{min-width:132px;height:36px;border:1px solid #D1D5DB;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px;font-size:13px;background:#fff;color:#374151}.lvl.on{background:#ECFDF3;border-color:#BBF7D0;color:#15803D;font-weight:600}.lvl:disabled{color:#9CA3AF;background:#F9FAFB}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid #EEF0F2;text-align:left;min-height:56px}
+.icn{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.bub{max-width:78%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4}.bub.me{background:#15803D;color:#fff;border-bottom-right-radius:4px;margin-left:auto}.bub.them{background:#F3F4F6;border-bottom-left-radius:4px}
+.fit{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#15803D;color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap}
+.why{display:flex;flex-wrap:wrap;gap:6px}.why span{font-size:11.5px;color:#166534;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:2px 7px}
+.hchip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);white-space:nowrap;flex:none}.hchip.on{background:#fff;color:#14532D;border-color:#fff}
+.cchip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;font-size:12.5px;border:1px solid #D1D5DB;background:#fff;color:#374151;white-space:nowrap;flex:none}.cchip.on{background:#EEF2FF;border-color:#C7D2FE;color:#3730A3;font-weight:600}
+.tile2{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #E5E7EB;border-radius:14px;background:#fff;min-height:96px}.tile2 .t{font-size:14px;font-weight:700}.tile2 .d{font-size:12px;color:#4B5563}
+.pr{background:#FEE2E2;color:#B91C1C}
+.lens{display:flex;gap:6px}.lens button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1.5px solid #E5E7EB;background:#fff;font-size:13px;font-weight:600;color:#374151}.lens button span{font-size:10.5px;font-weight:500;color:#6B7280}.lens button.on{border-color:#15803D;background:#ECFDF3;color:#15803D}
+.ovl{position:absolute;inset:0;background:rgba(17,24,39,.45);z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.bsheet{background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 22px;max-height:88%;overflow-y:auto}.grab{width:40px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:1.5px solid #E5E7EB;border-radius:14px;margin-top:8px;min-height:60px}.opt.on{border-color:#15803D;background:#F0FDF4}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;z-index:15;background:#111827;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stp{width:32px;height:32px;border-radius:16px;border:1.5px solid #D1D5DB;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<div class="app">
+<div class="hdr"><a class="ib" href="ActiveMap.dc.html" aria-label="Back"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Sunday XI · Recruiting</h1><a class="ib" href="PostNeed.dc.html" aria-label="Edit need"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></svg></a></div>
+<div class="scroll">
+ <div class="card" style="padding:14px">
+  <div class="row"><span class="grow"><span class="xs muted b" style="display:block;letter-spacing:.3px">STILL NEEDED</span><span class="b" style="font-size:17px">{{needText}}</span></span><span class="b g">{{filled}}/2</span></div>
+  <div style="height:8px;border-radius:4px;background:#E5E7EB;margin-top:10px;overflow:hidden"><i style="display:block;height:8px;width:{{pct}}%;background:#15803D;border-radius:4px"></i></div>
+  <div class="xs muted" style="margin-top:8px">Sat 7 AM · Rangers Cricket Ground · Intermediate · within 5 km</div>
+ </div>
+ <sc-if value="{{full}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding:12px;margin-top:12px;background:#F0FDF4;border-color:#BBF7D0">
+  <div class="row"><span class="g"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="grow sm"><b>Team full!</b> Need closed and removed from the map. New players are now hidden from others' search.</span></div>
+  <a class="btn sm" href="GameChat.dc.html" style="margin-top:10px;height:40px;width:100%"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg> Open team chat</a></div></sc-if>
+ <div class="card" style="padding:12px;margin-top:12px">
+  <div class="sm b">Alerts</div>
+  <div class="col xs" style="gap:6px;margin-top:8px">
+   <span class="row" style="gap:8px"><span class="g"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span><span class="grow">Wave 1 sent to 2 batsmen nearby</span></span>
+   <span class="row" style="gap:8px"><span style="color:{{w2col}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="grow">{{w2text}}</span><sc-if value="{{w2wait}}" hint-placeholder-val="{{ true }}"><button class="lnk" onClick="{{sendW2}}" style="min-height:28px">Send now</button></sc-if></span>
+   <span class="row" style="gap:8px"><span class="muted"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="grow muted">Wave 3 · all available cricketers in 30 min</span></span>
+  </div>
+ </div>
+ <div class="h2" style="margin-top:18px"><span class="row" style="gap:8px">Exact match · Batsman <span class="pill pg">2</span></span></div><div class="xs muted" style="margin-top:-6px">Your ★ priority role</div><div class="row" style="padding:10px 0;border-bottom:1px solid #EEF0F2"><a href="PlayerProfile.dc.html" aria-label="Vikram Singh profile"><span class="av" style="width:42px;height:42px;background:#FEF3C7;color:#92400E;font-size:15px" aria-hidden="true">VS</span></a><div class="grow"><div class="sm b">Vikram Singh</div><div class="xs muted">Batsman · Advanced · ~1.5 km · 92% show-up</div><div class="xs g" style="margin-top:2px">Free Sat AM ✓</div></div><button class="btn sm {{ic0}}" onClick="{{iv0}}" style="min-width:86px">{{il0}}</button></div><div class="row" style="padding:10px 0;border-bottom:1px solid #EEF0F2"><a href="PlayerProfile.dc.html" aria-label="Arjun Mehta profile"><span class="av" style="width:42px;height:42px;background:#E0F2FE;color:#075985;font-size:15px" aria-hidden="true">AM</span></a><div class="grow"><div class="sm b">Arjun Mehta</div><div class="xs muted">Batsman · Intermediate · ~3 km · 95% show-up</div><div class="xs g" style="margin-top:2px">Free Sat AM ✓</div></div><button class="btn sm {{ic1}}" onClick="{{iv1}}" style="min-width:86px">{{il1}}</button></div><div class="h2" style="margin-top:18px"><span class="row" style="gap:8px">Could fill in <span class="pill py">3</span></span></div><div class="xs muted" style="margin-top:-6px">All-rounders &amp; wicket-keepers can bat</div><div class="row" style="padding:10px 0;border-bottom:1px solid #EEF0F2"><a href="PlayerProfile.dc.html" aria-label="Amit Verma profile"><span class="av" style="width:42px;height:42px;background:#DBEAFE;color:#1E40AF;font-size:15px" aria-hidden="true">AV</span></a><div class="grow"><div class="sm b">Amit Verma</div><div class="xs muted">All-rounder · Intermediate · ~2 km · 96% show-up</div><div class="xs g" style="margin-top:2px">Free Sat AM ✓</div></div><button class="btn sm {{ic2}}" onClick="{{iv2}}" style="min-width:86px">{{il2}}</button></div><div class="row" style="padding:10px 0;border-bottom:1px solid #EEF0F2"><a href="PlayerProfile.dc.html" aria-label="Priya Nair profile"><span class="av" style="width:42px;height:42px;background:#EDE9FE;color:#5B21B6;font-size:15px" aria-hidden="true">PN</span></a><div class="grow"><div class="sm b">Priya Nair</div><div class="xs muted">Wicket-keeper · Intermediate · ~4 km · 100% show-up</div><div class="xs g" style="margin-top:2px">Free weekends</div></div><button class="btn sm {{ic3}}" onClick="{{iv3}}" style="min-width:86px">{{il3}}</button></div><div class="row" style="padding:10px 0;border-bottom:1px solid #EEF0F2"><a href="PlayerProfile.dc.html" aria-label="Mohit Chawla profile"><span class="av" style="width:42px;height:42px;background:#DCFCE7;color:#166534;font-size:15px" aria-hidden="true">MC</span></a><div class="grow"><div class="sm b">Mohit Chawla</div><div class="xs muted">All-rounder · Advanced · ~6 km · 88% show-up</div><div class="xs g" style="margin-top:2px">Free Sat ✓</div></div><button class="btn sm {{ic4}}" onClick="{{iv4}}" style="min-width:86px">{{il4}}</button></div><div class="h2" style="margin-top:18px"><span class="row" style="gap:8px">Other cricketers available <span class="pill pk">2</span></span></div><div class="xs muted" style="margin-top:-6px">Same sport, different role</div><div class="row" style="padding:10px 0;border-bottom:1px solid #EEF0F2"><a href="PlayerProfile.dc.html" aria-label="Neha Kapoor profile"><span class="av" style="width:42px;height:42px;background:#FCE7F3;color:#9D174D;font-size:15px" aria-hidden="true">NK</span></a><div class="grow"><div class="sm b">Neha Kapoor</div><div class="xs muted">Bowler · Beginner · ~3 km · 98% show-up</div><div class="xs g" style="margin-top:2px">Free Sat AM ✓</div></div><button class="btn sm {{ic5}}" onClick="{{iv5}}" style="min-width:86px">{{il5}}</button></div><div class="row" style="padding:10px 0;border-bottom:1px solid #EEF0F2"><a href="PlayerProfile.dc.html" aria-label="Sahil Khan profile"><span class="av" style="width:42px;height:42px;background:#F3F4F6;color:#374151;font-size:15px" aria-hidden="true">SK</span></a><div class="grow"><div class="sm b">Sahil Khan</div><div class="xs muted">Bowler · Intermediate · ~5 km · 91% show-up</div><div class="xs g" style="margin-top:2px">Free Sun</div></div><button class="btn sm {{ic6}}" onClick="{{iv6}}" style="min-width:86px">{{il6}}</button></div>
+ <p class="xs muted" style="margin:14px 0 0">Players only see your team name, time and ground. Invites expire in 2 hours.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { st: {}, order: [], w2: false }; }
+accept(i) { const st = this.state.st; if (st[i] !== 'sent') return; if (this.calc(this.state.order).left === 0) { this.setState({ st: Object.assign({}, st, { [i]: 'full' }) }); return; }
+ this.setState({ st: Object.assign({}, st, { [i]: 'in' }), order: this.state.order.concat([i]) }); }
+calc(order) { let bats = 1, any = 1; order.forEach((i) => { const r = [{"role": "Batsman"}, {"role": "Batsman"}, {"role": "All-rounder"}, {"role": "Wicket-keeper"}, {"role": "All-rounder"}, {"role": "Bowler"}, {"role": "Bowler"}][i].role; if (r === 'Batsman' && bats > 0) bats--; else if (any > 0) any--; else if (bats > 0) bats--; }); return { bats, any, left: bats + any }; }
+renderVals() {
+ const s = this.state, k = this.calc(s.order), parts = [];
+ if (k.bats) parts.push('1 Batsman ★'); if (k.any) parts.push('1 Any');
+ const v = { needText: parts.length ? parts.join(' + ') : 'Nobody — you are full', filled: 2 - k.left, pct: (2 - k.left) * 50, full: k.left === 0,
+  w2wait: !s.w2 && k.left > 0, w2col: s.w2 ? '#15803D' : '#B45309', w2text: s.w2 ? 'Wave 2 sent to 3 who could fill in' : 'Wave 2 · could fill in, in 12 min', sendW2: () => this.setState({ w2: true }) };
+ [{"role": "Batsman"}, {"role": "Batsman"}, {"role": "All-rounder"}, {"role": "Wicket-keeper"}, {"role": "All-rounder"}, {"role": "Bowler"}, {"role": "Bowler"}].forEach((c, i) => { const st = s.st[i];
+  v['il' + i] = st === 'in' ? 'Joined ✓' : st === 'sent' ? 'Invited…' : st === 'full' || (k.left === 0 && !st) ? 'Spot filled' : 'Invite';
+  v['ic' + i] = st === 'in' ? '' : st ? 'out' : (k.left === 0 ? 'ghost' : '');
+  v['iv' + i] = () => { if (st || k.left === 0) return; this.setState({ st: Object.assign({}, s.st, { [i]: 'sent' }) }); setTimeout(() => this.accept(i), 1600); }; });
+ return v;
+}
+}
+</script>
+</body>
+</html>

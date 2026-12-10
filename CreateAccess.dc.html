@@ -28,7 +28,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .tabs{display:flex;border-bottom:1px solid #E5E7EB}.tab{flex:1;text-align:center;padding:12px 4px;font-size:14px;color:#4B5563;border-bottom:2.5px solid transparent;min-height:44px}.tab.on{color:#15803D;font-weight:700;border-bottom-color:#15803D}
 .seg{display:flex;background:#F3F4F6;border-radius:12px;padding:4px}.seg a,.seg button{flex:1;text-align:center;padding:9px;border-radius:9px;font-size:14px;color:#374151}.seg .on{background:#15803D;color:#fff;font-weight:600}
 .pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}.pb{background:#DBEAFE;color:#1E40AF}.pg{background:#DCFCE7;color:#166534}.py{background:#FEF3C7;color:#92400E}.pp{background:#EDE9FE;color:#5B21B6}.pk{background:#F3F4F6;color:#374151}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:13px;background:#fff;white-space:nowrap;flex:none}.chip.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.chips::-webkit-scrollbar{display:none}.chips{scrollbar-width:none}.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:13px;background:#fff;white-space:nowrap;flex:none}.chip.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:600}
 .ph{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);flex:none;overflow:hidden}
 .av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 .field{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid #D1D5DB;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;width:100%;color:#111827}.field input,.field select,.field textarea{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0;color:inherit}.field textarea{resize:none;padding:12px 0;height:84px}
@@ -38,6 +38,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .tick{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:11px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .sw{width:46px;height:28px;border-radius:14px;background:#D1D5DB;position:relative;flex:none}.sw::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#fff}.sw.on{background:#15803D}.sw.on::after{left:22px}
 .steps{display:flex;gap:6px;justify-content:center;padding:0 0 12px}.steps i{width:48px;height:4px;border-radius:2px;background:#E5E7EB}.steps i.on{background:#15803D}
+.nav .mapc{gap:3px;margin-top:-26px;color:#15803D;font-weight:700;min-height:0}.nav .mapc.on span:last-child{text-decoration:underline;text-underline-offset:3px}
+.mapo{position:relative;width:60px;height:60px;border-radius:30px;background:linear-gradient(140deg,#22C55E,#15803D 70%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(21,128,61,.35);border:4px solid #fff}
+.mapo .ic{width:26px;height:26px}.pulse{position:absolute;inset:-5px;border-radius:50%;border:2px solid #22C55E;animation:pl 1.8s ease-out infinite;pointer-events:none}
+@keyframes pl{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.4);opacity:0}}@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5}}
+.mbadge{position:absolute;top:-7px;right:-12px;background:#DC2626;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;border-radius:8px;padding:2px 5px;border:2px solid #fff}
 .qa{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500}.qa span.q{width:60px;height:60px;border-radius:16px;background:#ECFDF3;color:#15803D;display:flex;align-items:center;justify-content:center}
 .sport{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;flex:none;width:64px}.sport span.q{width:52px;height:52px;border-radius:26px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#15803D}
 .sep{height:1px;background:#E5E7EB;margin:14px 0}.star{color:#D97706}
@@ -59,7 +64,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
  <div class="row" style="margin-top:18px"><span class="grow sm b">Max Participants</span>
   <div class="row" style="gap:0;border:1px solid #D1D5DB;border-radius:10px"><button class="ib" aria-label="Fewer" onClick="{{dec}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="b" style="width:36px;text-align:center">{{max}}</span><button class="ib" aria-label="More" onClick="{{inc}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div></div>
  <label class="lbl" for="sk">Skill Level</label><div class="field"><select id="sk"><option>All Levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></div>
- <button class="row" style="width:100%;margin-top:18px;min-height:44px;text-align:left" onClick="{{tReq}}"><span class="grow sm">Allow Join Requests (Approval required)</span><span class="sw {{reqCls}}"></span></button>
+ <button class="row" style="width:100%;margin-top:18px;min-height:52px;text-align:left" onClick="{{tMap}}"><span class="grow"><span class="sm" style="display:block">Show on the Active map</span><span class="xs muted">The venue pin is public · nearby players get alerted</span></span><span class="sw {{mapCls}}"></span></button><button class="row" style="width:100%;margin-top:6px;min-height:44px;text-align:left" onClick="{{tReq}}"><span class="grow sm">Allow Join Requests (Approval required)</span><span class="sw {{reqCls}}"></span></button>
  <button class="row" style="width:100%;margin-top:6px;min-height:44px;text-align:left" onClick="{{tDemo}}"><span class="grow sm">Allow Demo / Trial Session</span><span class="sw {{demoCls}}"></span></button>
 </div>
 <div class="foot"><a class="btn" href="ActivityDetail.dc.html">Publish Activity</a></div>
@@ -67,14 +72,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-constructor(props) { super(props); this.state = { pub: true, pt: 'Free', max: 20, req: false, demo: false }; }
+constructor(props) { super(props); this.state = { pub: true, pt: 'Free', max: 20, req: false, demo: false, map: true }; }
 renderVals() {
  const s = this.state, on = '#15803D', off = '#E5E7EB';
  return { pubBorder: s.pub ? on : off, pubBg: s.pub ? '#ECFDF3' : '#fff', pubCls: s.pub ? 'on' : '', priBorder: s.pub ? off : on, priBg: s.pub ? '#fff' : '#ECFDF3', priCls: s.pub ? '' : 'on',
   setPublic: () => this.setState({ pub: true }), setPrivate: () => this.setState({ pub: false }),
   ptypes: ['Free','One-time Fee','Monthly'].map((x) => ({ label: x, cls: s.pt === x ? 'on' : '', pick: () => this.setState({ pt: x }) })),
   max: s.max, inc: () => this.setState({ max: Math.min(100, s.max + 1) }), dec: () => this.setState({ max: Math.max(2, s.max - 1) }),
-  reqCls: s.req ? 'on' : '', demoCls: s.demo ? 'on' : '', tReq: () => this.setState({ req: !s.req }), tDemo: () => this.setState({ demo: !s.demo }) };
+  reqCls: s.req ? 'on' : '', demoCls: s.demo ? 'on' : '', tReq: () => this.setState({ req: !s.req }), tDemo: () => this.setState({ demo: !s.demo }), mapCls: s.map ? 'on' : '', tMap: () => this.setState({ map: !s.map }) };
 }
 }
 </script>

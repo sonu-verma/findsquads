@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.app{width:390px;height:844px;background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.scroll{flex:1;overflow-y:auto;padding:0 20px 24px}
+.hdr{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;min-height:64px}.hdr h1{flex:1;margin:0;font-size:18px;font-weight:700;text-align:center}.sp44{width:44px;flex:none}
+.ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}.ib.wh{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:40px;height:40px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ic.s{width:16px;height:16px}.ic.l{width:28px;height:28px}.ic.f{fill:currentColor}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;background:#15803D;color:#fff;font-weight:600;font-size:16px;width:100%;flex:1}.btn.out{background:#fff;color:#15803D;border:1.5px solid #15803D}.btn.ghost{background:#fff;color:#111827;border:1.5px solid #D1D5DB}.btn.sm{height:36px;font-size:13px;border-radius:9px;flex:none;width:auto;padding:0 14px}
+.foot{padding:12px 20px 20px;border-top:1px solid #EEF0F2;background:#fff;display:flex;gap:12px;align-items:center}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 6px 12px;border-top:1px solid #E5E7EB;background:#fff}.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:#4B5563;min-height:48px}.nav a.on{color:#15803D;font-weight:700}.nav .fab{width:50px;height:50px;border-radius:25px;background:#15803D;color:#fff;margin:auto;min-height:0}
+.card{border:1px solid #E5E7EB;border-radius:14px;background:#fff}.row{display:flex;align-items:center;gap:12px}.col{display:flex;flex-direction:column}.grow{flex:1;min-width:0}
+.muted{color:#4B5563}.sm{font-size:13px}.xs{font-size:12px}.b{font-weight:700}.g{color:#15803D}.amber{color:#B45309}
+.h2{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}.h2 a,.lnk{color:#15803D;font-size:13px;font-weight:600}
+.tabs{display:flex;border-bottom:1px solid #E5E7EB}.tab{flex:1;text-align:center;padding:12px 4px;font-size:14px;color:#4B5563;border-bottom:2.5px solid transparent;min-height:44px}.tab.on{color:#15803D;font-weight:700;border-bottom-color:#15803D}
+.seg{display:flex;background:#F3F4F6;border-radius:12px;padding:4px}.seg a,.seg button{flex:1;text-align:center;padding:9px;border-radius:9px;font-size:14px;color:#374151}.seg .on{background:#15803D;color:#fff;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}.pb{background:#DBEAFE;color:#1E40AF}.pg{background:#DCFCE7;color:#166534}.py{background:#FEF3C7;color:#92400E}.pp{background:#EDE9FE;color:#5B21B6}.pk{background:#F3F4F6;color:#374151}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.chips::-webkit-scrollbar{display:none}.chips{scrollbar-width:none}.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:13px;background:#fff;white-space:nowrap;flex:none}.chip.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:600}
+.ph{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);flex:none;overflow:hidden}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.field{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid #D1D5DB;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;width:100%;color:#111827}.field input,.field select,.field textarea{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0;color:inherit}.field textarea{resize:none;padding:12px 0;height:84px}
+.lbl{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}.req{color:#B91C1C}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:90px;border:1.5px solid #E5E7EB;border-radius:14px;font-size:13px;background:#fff;position:relative}.tile.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:700}
+.tick{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:11px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.sw{width:46px;height:28px;border-radius:14px;background:#D1D5DB;position:relative;flex:none}.sw::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#fff}.sw.on{background:#15803D}.sw.on::after{left:22px}
+.steps{display:flex;gap:6px;justify-content:center;padding:0 0 12px}.steps i{width:48px;height:4px;border-radius:2px;background:#E5E7EB}.steps i.on{background:#15803D}
+.nav .mapc{gap:3px;margin-top:-26px;color:#15803D;font-weight:700;min-height:0}.nav .mapc.on span:last-child{text-decoration:underline;text-underline-offset:3px}
+.mapo{position:relative;width:60px;height:60px;border-radius:30px;background:linear-gradient(140deg,#22C55E,#15803D 70%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(21,128,61,.35);border:4px solid #fff}
+.mapo .ic{width:26px;height:26px}.pulse{position:absolute;inset:-5px;border-radius:50%;border:2px solid #22C55E;animation:pl 1.8s ease-out infinite;pointer-events:none}
+@keyframes pl{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.4);opacity:0}}@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5}}
+.mbadge{position:absolute;top:-7px;right:-12px;background:#DC2626;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;border-radius:8px;padding:2px 5px;border:2px solid #fff}
+.qa{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500}.qa span.q{width:60px;height:60px;border-radius:16px;background:#ECFDF3;color:#15803D;display:flex;align-items:center;justify-content:center}
+.sport{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;flex:none;width:64px}.sport span.q{width:52px;height:52px;border-radius:26px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#15803D}
+.sep{height:1px;background:#E5E7EB;margin:14px 0}.star{color:#D97706}
+.box{width:22px;height:22px;border-radius:6px;border:1.5px solid #9CA3AF;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.box.on{background:#15803D;border-color:#15803D}
+.radio{width:22px;height:22px;border-radius:11px;border:1.5px solid #9CA3AF;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.radio.on{background:#15803D;border-color:#15803D}
+.sheet{background:#fff;border-radius:22px 22px 0 0;margin-top:-22px;position:relative;padding:18px 20px 0}
+.over{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between}
+.lvl{min-width:132px;height:36px;border:1px solid #D1D5DB;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px;font-size:13px;background:#fff;color:#374151}.lvl.on{background:#ECFDF3;border-color:#BBF7D0;color:#15803D;font-weight:600}.lvl:disabled{color:#9CA3AF;background:#F9FAFB}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid #EEF0F2;text-align:left;min-height:56px}
+.icn{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.bub{max-width:78%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4}.bub.me{background:#15803D;color:#fff;border-bottom-right-radius:4px;margin-left:auto}.bub.them{background:#F3F4F6;border-bottom-left-radius:4px}
+.fit{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#15803D;color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap}
+.why{display:flex;flex-wrap:wrap;gap:6px}.why span{font-size:11.5px;color:#166534;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:2px 7px}
+.hchip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);white-space:nowrap;flex:none}.hchip.on{background:#fff;color:#14532D;border-color:#fff}
+.cchip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;font-size:12.5px;border:1px solid #D1D5DB;background:#fff;color:#374151;white-space:nowrap;flex:none}.cchip.on{background:#EEF2FF;border-color:#C7D2FE;color:#3730A3;font-weight:600}
+.tile2{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #E5E7EB;border-radius:14px;background:#fff;min-height:96px}.tile2 .t{font-size:14px;font-weight:700}.tile2 .d{font-size:12px;color:#4B5563}
+.pr{background:#FEE2E2;color:#B91C1C}
+.lens{display:flex;gap:6px}.lens button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1.5px solid #E5E7EB;background:#fff;font-size:13px;font-weight:600;color:#374151}.lens button span{font-size:10.5px;font-weight:500;color:#6B7280}.lens button.on{border-color:#15803D;background:#ECFDF3;color:#15803D}
+.ovl{position:absolute;inset:0;background:rgba(17,24,39,.45);z-index:20;display:flex;flex-direction:column;justify-content:flex-end}
+.bsheet{background:#fff;border-radius:22px 22px 0 0;padding:10px 20px 22px;max-height:88%;overflow-y:auto}.grab{width:40px;height:4px;border-radius:2px;background:#D1D5DB;margin:0 auto 12px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px;border:1.5px solid #E5E7EB;border-radius:14px;margin-top:8px;min-height:60px}.opt.on{border-color:#15803D;background:#F0FDF4}
+.toast{position:absolute;left:16px;right:16px;bottom:84px;z-index:15;background:#111827;color:#fff;border-radius:12px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-size:13px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stp{width:32px;height:32px;border-radius:16px;border:1.5px solid #D1D5DB;display:flex;align-items:center;justify-content:center;flex:none}
+</style>
+</helmet>
+<div class="app">
+<div class="hdr"><a class="ib" href="ActiveMap.dc.html" aria-label="Back"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Post for my team</h1><span class="sp44"></span></div>
+<div class="scroll">
+ <div class="card row" style="padding:10px 12px"><div class="ph" style="width:40px;height:40px;border-radius:10px;background:#166534" aria-hidden="true"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;stroke-width:1.3"><path d="M14 3l5 5-9.5 9.5H6.5v-3z"/><path d="M3.5 20.5l3-3"/><circle cx="18" cy="18" r="2"/></svg></div><span class="grow"><span class="sm b" style="display:block">Posting for Sunday XI</span><span class="xs muted">You're captain · 9 of 11 confirmed</span></span><a class="lnk" href="Squads.dc.html">Change</a></div>
+ <span class="lbl">What are you looking for?</span><div class="seg"><button class="{{m_pl}}" onClick="{{g_pl}}">Players for my team</button><button class="{{m_op}}" onClick="{{g_op}}">A team to play against</button></div>
+ <span class="lbl">Sport</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{sp0}}" onClick="{{psp0}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3l5 5-9.5 9.5H6.5v-3z"/><path d="M3.5 20.5l3-3"/><circle cx="18" cy="18" r="2"/></svg> Cricket</button><button class="chip {{sp1}}" onClick="{{psp1}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4 2.9-1.5 4.6h-5L8 10.4z"/><path d="M12 3v4.5M16 10.4l4.5-1.4M14.5 15l2.6 3.8M9.5 15l-2.6 3.8M8 10.4L3.5 9"/></svg> Football</button><button class="chip {{sp2}}" onClick="{{psp2}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.5 5.5c3 3 3 10 0 13M18.5 5.5c-3 3-3 10 0 13"/></svg> Basketball</button><button class="chip {{sp3}}" onClick="{{psp3}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l6-6"/><path d="M10 14l3-10 7 7-10 3z"/><path d="M11.5 9l3.5 3.5"/></svg> Badminton</button></div>
+ <sc-if value="{{isPl}}" hint-placeholder-val="{{ true }}"><span class="lbl">Who do you need? <span class="muted" style="font-weight:400">· ★ = fill this first</span></span>
+ <sc-for list="{{slots}}" as="x" hint-placeholder-count="2"><div class="row" style="padding:8px 0;border-bottom:1px solid #EEF0F2">
+  <button class="ib" style="width:36px;height:36px;color:{{x.starCol}}" aria-label="Toggle priority" onClick="{{x.star}}"><svg class="ic f" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.7l6.2-.9z"/></svg></button>
+  <span class="grow"><span class="sm b" style="display:block">{{x.role}}</span><span class="xs muted">{{x.hint}}</span></span>
+  <button class="stp" aria-label="Fewer" onClick="{{x.dec}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><span class="b" style="width:18px;text-align:center">{{x.n}}</span><button class="stp" aria-label="More" onClick="{{x.inc}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="ib" style="width:36px;height:36px" aria-label="Remove" onClick="{{x.rm}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></sc-for>
+ <sc-if value="{{noSlots}}" hint-placeholder-val="{{ false }}"><p class="sm muted">Add at least one role below.</p></sc-if>
+ <div class="chips" style="margin-top:10px;flex-wrap:wrap"><sc-for list="{{addRoles}}" as="r" hint-placeholder-count="5"><button class="chip" onClick="{{r.add}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg> {{r.label}}</button></sc-for></div></sc-if>
+ <sc-if value="{{isOp}}" hint-placeholder-val="{{ false }}"><span class="lbl">Type of match</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{f0}}" onClick="{{pf0}}">Friendly</button><button class="chip {{f1}}" onClick="{{pf1}}">League game</button><button class="chip {{f2}}" onClick="{{pf2}}">Practice match</button></div>
+  <span class="lbl">Ground</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{h0}}" onClick="{{ph0}}">We host</button><button class="chip {{h1}}" onClick="{{ph1}}">They host</button><button class="chip {{h2}}" onClick="{{ph2}}">Either</button></div>
+  <span class="lbl">Team size</span><div class="field"><span class="grow">{{teamSize}}</span><span class="pill pk">from your squad</span></div></sc-if>
+ <span class="lbl">Level</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{lv0}}" onClick="{{plv0}}">Any</button><button class="chip {{lv1}}" onClick="{{plv1}}">Beginner</button><button class="chip {{lv2}}" onClick="{{plv2}}">Intermediate</button><button class="chip {{lv3}}" onClick="{{plv3}}">Advanced</button></div><span class="lbl">When</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{wh0}}" onClick="{{pwh0}}">Today 6 PM</button><button class="chip {{wh1}}" onClick="{{pwh1}}">Sat 7 AM</button><button class="chip {{wh2}}" onClick="{{pwh2}}">Sun 7 AM</button></div><span class="lbl">Alert players within</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{rd0}}" onClick="{{prd0}}">2 km</button><button class="chip {{rd1}}" onClick="{{prd1}}">5 km</button><button class="chip {{rd2}}" onClick="{{prd2}}">10 km</button></div><span class="lbl">Who can join</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{vis0}}" onClick="{{pvis0}}">Everyone</button><button class="chip {{vis1}}" onClick="{{pvis1}}">Women only</button><button class="chip {{vis2}}" onClick="{{pvis2}}">Men only</button><button class="chip {{vis3}}" onClick="{{pvis3}}">Kids (U-16)</button></div>
+ <span class="lbl">Where</span><div class="field"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span class="grow">Rangers Cricket Ground, Indiranagar</span><span class="pill pg">Public venue</span></div>
+ <sc-if value="{{isOp}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding:12px;margin-top:16px;background:#F9FAFB"><div class="sm b">Who sees this</div><p class="sm muted" style="margin:6px 0 0;line-height:1.5">{{spName}} teams at a similar level within {{radName}} see you under <b>Looking for team</b> on the Nearby map. They can accept or suggest another time. Once a match is fixed, both teams leave the list and the match shows as upcoming.</p></div></sc-if>
+ <sc-if value="{{isPl}}" hint-placeholder-val="{{ true }}"><div class="card" style="padding:12px;margin-top:16px;background:#F9FAFB">
+  <div class="sm b">Who gets alerted, and when</div>
+  <div class="col sm" style="gap:8px;margin-top:8px">
+   <span class="row" style="gap:8px;align-items:flex-start"><span class="pill pg">Now</span><span class="grow">Exact role: <b>{{w1}}</b></span></span>
+   <span class="row" style="gap:8px;align-items:flex-start"><span class="pill py">+15 min</span><span class="grow">Could fill in: <b>{{w2}}</b></span></span>
+   <span class="row" style="gap:8px;align-items:flex-start"><span class="pill pk">+30 min</span><span class="grow">Any available {{spName}} player within {{radName}}</span></span>
+  </div>
+  <p class="xs muted" style="margin:8px 0 0">The need updates itself as spots fill, and disappears from the map when your team is full.</p>
+ </div></sc-if>
+</div>
+<div class="foot"><a class="btn" href="{{postHref}}">{{postLabel}}</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { sp: 0, slots: [{ role: 'Batsman', n: 1, p: true }, { role: 'Any', n: 1, p: false }], lv: 2, wh: 1, rd: 1, vis: 0, mode: 'pl', fmt: 0, host: 0 }; }
+renderVals() {
+ const s = this.state, R = {"Cricket": {"roles": ["Batsman", "Bowler", "All-rounder", "Wicket-keeper"], "fits": {"Batsman": ["All-rounder", "Wicket-keeper"], "Bowler": ["All-rounder"], "All-rounder": ["Batsman", "Bowler"], "Wicket-keeper": ["Batsman"]}}, "Football": {"roles": ["Goalkeeper", "Defender", "Midfielder", "Forward"], "fits": {"Goalkeeper": [], "Defender": ["Midfielder"], "Midfielder": ["Defender", "Forward"], "Forward": ["Midfielder"]}}, "Basketball": {"roles": ["Guard", "Forward", "Center"], "fits": {"Guard": ["Forward"], "Forward": ["Guard", "Center"], "Center": ["Forward"]}}, "Badminton": {"roles": ["Singles", "Doubles"], "fits": {"Singles": ["Doubles"], "Doubles": ["Singles"]}}}, SPN = Object.keys(R), spn = SPN[s.sp], cfg = R[spn], G = {"lv": 4, "wh": 3, "rd": 3, "vis": 4};
+ const set = (slots) => this.setState({ slots });
+ const v = { spName: spn.toLowerCase(), radName: ['2 km', '5 km', '10 km'][s.rd], noSlots: s.slots.length === 0,
+  isPl: s.mode === 'pl', isOp: s.mode === 'op', m_pl: s.mode === 'pl' ? 'on' : '', m_op: s.mode === 'op' ? 'on' : '', g_pl: () => this.setState({ mode: 'pl' }), g_op: () => this.setState({ mode: 'op' }),
+  teamSize: { Cricket: '11 players', Football: '7-a-side', Basketball: '5 v 5', Badminton: 'Doubles pair' }[spn] };
+ [0, 1, 2].forEach((i) => { v['f' + i] = s.fmt === i ? 'on' : ''; v['pf' + i] = () => this.setState({ fmt: i }); v['h' + i] = s.host === i ? 'on' : ''; v['ph' + i] = () => this.setState({ host: i }); });
+ SPN.forEach((k, i) => { v['sp' + i] = s.sp === i ? 'on' : ''; v['psp' + i] = () => this.setState({ sp: i, slots: [{ role: R[k].roles[0], n: 1, p: true }, { role: 'Any', n: 1, p: false }] }); });
+ Object.keys(G).forEach((g) => { for (let i = 0; i < G[g]; i++) { v[g + i] = s[g] === i ? 'on' : ''; v['p' + g + i] = () => this.setState({ [g]: i }); } });
+ v.slots = s.slots.map((x, i) => ({ role: x.role, n: x.n, starCol: x.p ? '#D97706' : '#D1D5DB',
+  hint: x.role === 'Any' ? 'Any ' + spn.toLowerCase() + ' player' : (cfg.fits[x.role] && cfg.fits[x.role].length ? 'Also fits: ' + cfg.fits[x.role].join(', ') : 'Exact role only'),
+  star: () => set(s.slots.map((y, j) => j === i ? Object.assign({}, y, { p: !y.p }) : y)),
+  inc: () => set(s.slots.map((y, j) => j === i ? Object.assign({}, y, { n: Math.min(y.n + 1, 5) }) : y)),
+  dec: () => set(s.slots.map((y, j) => j === i ? Object.assign({}, y, { n: Math.max(y.n - 1, 1) }) : y)),
+  rm: () => set(s.slots.filter((y, j) => j !== i)) }));
+ const used = s.slots.map((x) => x.role);
+ v.addRoles = cfg.roles.concat(['Any']).filter((r) => used.indexOf(r) < 0).map((r) => ({ label: r, add: () => set(s.slots.concat([{ role: r, n: 1, p: false }])) }));
+ const exact = s.slots.filter((x) => x.role !== 'Any').map((x) => x.role);
+ const fill = []; exact.forEach((r) => (cfg.fits[r] || []).forEach((f) => { if (exact.indexOf(f) < 0 && fill.indexOf(f) < 0) fill.push(f); }));
+ v.w1 = exact.length ? exact.join(', ') : 'none — only "Any" spots'; v.w2 = fill.length ? fill.join(', ') : 'none';
+ v.total = s.slots.reduce((a, x) => a + x.n, 0); v.plural = v.total === 1 ? 'spot' : 'spots';
+ v.postHref = s.mode === 'op' ? 'TeamChallenge.dc.html' : 'RecruitResults.dc.html'; v.postLabel = s.mode === 'op' ? 'Find a team to play' : 'Post need · ' + v.total + ' ' + v.plural;
+ return v;
+}
+}
+</script>
+</body>
+</html>

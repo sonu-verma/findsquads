@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safety & Comfort</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#111827;background:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+.app{width:390px;height:844px;background:#fff;display:flex;flex-direction:column;overflow:hidden;position:relative}
+.scroll{flex:1;overflow-y:auto;padding:0 20px 24px}
+.hdr{display:flex;align-items:center;gap:8px;padding:12px 12px 8px;min-height:64px}.hdr h1{flex:1;margin:0;font-size:18px;font-weight:700;text-align:center}.sp44{width:44px;flex:none}
+.ib{width:44px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:center;flex:none}.ib.wh{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.18);width:40px;height:40px}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.ic.s{width:16px;height:16px}.ic.l{width:28px;height:28px}.ic.f{fill:currentColor}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:12px;background:#15803D;color:#fff;font-weight:600;font-size:16px;width:100%;flex:1}.btn.out{background:#fff;color:#15803D;border:1.5px solid #15803D}.btn.ghost{background:#fff;color:#111827;border:1.5px solid #D1D5DB}.btn.sm{height:36px;font-size:13px;border-radius:9px;flex:none;width:auto;padding:0 14px}
+.foot{padding:12px 20px 20px;border-top:1px solid #EEF0F2;background:#fff;display:flex;gap:12px;align-items:center}
+.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;padding:6px 6px 12px;border-top:1px solid #E5E7EB;background:#fff}.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:#4B5563;min-height:48px}.nav a.on{color:#15803D;font-weight:700}.nav .fab{width:50px;height:50px;border-radius:25px;background:#15803D;color:#fff;margin:auto;min-height:0}
+.card{border:1px solid #E5E7EB;border-radius:14px;background:#fff}.row{display:flex;align-items:center;gap:12px}.col{display:flex;flex-direction:column}.grow{flex:1;min-width:0}
+.muted{color:#4B5563}.sm{font-size:13px}.xs{font-size:12px}.b{font-weight:700}.g{color:#15803D}.amber{color:#B45309}
+.h2{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;justify-content:space-between;align-items:center}.h2 a,.lnk{color:#15803D;font-size:13px;font-weight:600}
+.tabs{display:flex;border-bottom:1px solid #E5E7EB}.tab{flex:1;text-align:center;padding:12px 4px;font-size:14px;color:#4B5563;border-bottom:2.5px solid transparent;min-height:44px}.tab.on{color:#15803D;font-weight:700;border-bottom-color:#15803D}
+.seg{display:flex;background:#F3F4F6;border-radius:12px;padding:4px}.seg a,.seg button{flex:1;text-align:center;padding:9px;border-radius:9px;font-size:14px;color:#374151}.seg .on{background:#15803D;color:#fff;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}.pb{background:#DBEAFE;color:#1E40AF}.pg{background:#DCFCE7;color:#166534}.py{background:#FEF3C7;color:#92400E}.pp{background:#EDE9FE;color:#5B21B6}.pk{background:#F3F4F6;color:#374151}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.chips::-webkit-scrollbar{display:none}.chips{scrollbar-width:none}.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:13px;background:#fff;white-space:nowrap;flex:none}.chip.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:600}
+.ph{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);flex:none;overflow:hidden}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.field{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid #D1D5DB;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;width:100%;color:#111827}.field input,.field select,.field textarea{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0;color:inherit}.field textarea{resize:none;padding:12px 0;height:84px}
+.lbl{display:block;font-size:13px;font-weight:600;margin:16px 0 6px}.req{color:#B91C1C}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:90px;border:1.5px solid #E5E7EB;border-radius:14px;font-size:13px;background:#fff;position:relative}.tile.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:700}
+.tick{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:11px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.sw{width:46px;height:28px;border-radius:14px;background:#D1D5DB;position:relative;flex:none}.sw::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#fff}.sw.on{background:#15803D}.sw.on::after{left:22px}
+.steps{display:flex;gap:6px;justify-content:center;padding:0 0 12px}.steps i{width:48px;height:4px;border-radius:2px;background:#E5E7EB}.steps i.on{background:#15803D}
+.nav .mapc{gap:3px;margin-top:-26px;color:#15803D;font-weight:700;min-height:0}.nav .mapc.on span:last-child{text-decoration:underline;text-underline-offset:3px}
+.mapo{position:relative;width:60px;height:60px;border-radius:30px;background:linear-gradient(140deg,#22C55E,#15803D 70%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(21,128,61,.35);border:4px solid #fff}
+.mapo .ic{width:26px;height:26px}.pulse{position:absolute;inset:-5px;border-radius:50%;border:2px solid #22C55E;animation:pl 1.8s ease-out infinite;pointer-events:none}
+@keyframes pl{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.4);opacity:0}}@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5}}
+.mbadge{position:absolute;top:-7px;right:-12px;background:#DC2626;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;border-radius:8px;padding:2px 5px;border:2px solid #fff}
+.qa{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500}.qa span.q{width:60px;height:60px;border-radius:16px;background:#ECFDF3;color:#15803D;display:flex;align-items:center;justify-content:center}
+.sport{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;flex:none;width:64px}.sport span.q{width:52px;height:52px;border-radius:26px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#15803D}
+.sep{height:1px;background:#E5E7EB;margin:14px 0}.star{color:#D97706}
+.box{width:22px;height:22px;border-radius:6px;border:1.5px solid #9CA3AF;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.box.on{background:#15803D;border-color:#15803D}
+.radio{width:22px;height:22px;border-radius:11px;border:1.5px solid #9CA3AF;display:flex;align-items:center;justify-content:center;flex:none;color:#fff}.radio.on{background:#15803D;border-color:#15803D}
+.sheet{background:#fff;border-radius:22px 22px 0 0;margin-top:-22px;position:relative;padding:18px 20px 0}
+.over{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between}
+.lvl{min-width:132px;height:36px;border:1px solid #D1D5DB;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 10px;font-size:13px;background:#fff;color:#374151}.lvl.on{background:#ECFDF3;border-color:#BBF7D0;color:#15803D;font-weight:600}.lvl:disabled{color:#9CA3AF;background:#F9FAFB}
+.srow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 0;border-bottom:1px solid #EEF0F2;text-align:left;min-height:56px}
+.icn{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.bub{max-width:78%;padding:9px 12px;border-radius:14px;font-size:14px;line-height:1.4}.bub.me{background:#15803D;color:#fff;border-bottom-right-radius:4px;margin-left:auto}.bub.them{background:#F3F4F6;border-bottom-left-radius:4px}
+.fit{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#15803D;color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap}
+.why{display:flex;flex-wrap:wrap;gap:6px}.why span{font-size:11.5px;color:#166534;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:8px;padding:2px 7px}
+.hchip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);white-space:nowrap;flex:none}.hchip.on{background:#fff;color:#14532D;border-color:#fff}
+.cchip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;font-size:12.5px;border:1px solid #D1D5DB;background:#fff;color:#374151;white-space:nowrap;flex:none}.cchip.on{background:#EEF2FF;border-color:#C7D2FE;color:#3730A3;font-weight:600}
+.tile2{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #E5E7EB;border-radius:14px;background:#fff;min-height:96px}.tile2 .t{font-size:14px;font-weight:700}.tile2 .d{font-size:12px;color:#4B5563}
+</style>
+</helmet>
+<div class="app">
+<div class="hdr"><a class="ib" href="Home.dc.html" aria-label="Back"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Safety &amp; Comfort</h1><span class="sp44"></span></div>
+<div class="scroll">
+ <div class="card" style="padding:14px;background:#EEF2FF;border-color:#C7D2FE">
+  <div class="row"><span style="color:#3730A3"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg></span><span class="grow b">Your trust level: {{trust}}</span></div>
+  <div class="col sm" style="gap:8px;margin-top:10px">
+   <span class="row" style="gap:8px"><span class="g"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Phone number verified</span>
+   <span class="row" style="gap:8px"><span class="g"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Profile photo added</span>
+   <div class="row" style="gap:8px"><span style="color:{{idColor}}"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5 5-5"/></svg></span><span class="grow">{{idText}}</span><sc-if value="{{noId}}" hint-placeholder-val="{{ true }}"><button class="btn sm" onClick="{{verifyId}}">Verify ID</button></sc-if></div>
+  </div>
+  <p class="xs muted" style="margin:10px 0 0">Verified players get more invites and can join verified-only games.</p>
+ </div>
+
+ <div class="h2">Who I play with</div>
+ <span class="xs muted">Match me with</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{mw0}}" onClick="{{pmw0}}">Anyone</button><button class="chip {{mw1}}" onClick="{{pmw1}}">Women only</button><button class="chip {{mw2}}" onClick="{{pmw2}}">Men only</button><button class="chip {{mw3}}" onClick="{{pmw3}}">Mixed groups</button></div>
+ <p class="xs muted" style="margin:6px 0 0">{{mwNote}}</p>
+ <span class="lbl">Who can invite or message me</span><div class="row" style="gap:8px;flex-wrap:wrap"><button class="chip {{inv0}}" onClick="{{pinv0}}">Everyone</button><button class="chip {{inv1}}" onClick="{{pinv1}}">Verified players</button><button class="chip {{inv2}}" onClick="{{pinv2}}">People I've played with</button></div>
+ <button class="row" style="width:100%;min-height:56px;text-align:left;padding:6px 0" onClick="{{t_pub}}"><span class="grow"><span class="sm b" style="display:block">Only show games at public venues</span><span class="xs muted">Courts, parks, clubs — never private homes</span></span><span class="sw {{c_pub}}"></span></button><button class="row" style="width:100%;min-height:56px;text-align:left;padding:6px 0" onClick="{{t_dist}}"><span class="grow"><span class="sm b" style="display:block">Hide my exact distance</span><span class="xs muted">Show my area name only (e.g. Indiranagar)</span></span><span class="sw {{c_dist}}"></span></button>
+ <a class="row" href="GoActive.dc.html" style="min-height:52px"><span class="grow"><span class="sm b" style="display:block">Active map visibility</span><span class="xs muted">Verified only · 1–2 km approximate · hidden near home</span></span><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+
+ <div class="h2">During a game</div>
+ <div class="card row" style="padding:12px"><span class="av" style="width:40px;height:40px;background:#F3F4F6;color:#374151;font-size:14px" aria-hidden="true">AS</span><div class="grow"><div class="sm b">Trusted contact: Ankit (brother)</div><div class="xs muted">+91 ••••• 43210</div></div><a class="lnk" href="SocialLinks.dc.html">Change</a></div>
+ <button class="row" style="width:100%;min-height:56px;text-align:left;padding:6px 0" onClick="{{t_live}}"><span class="grow"><span class="sm b" style="display:block">Share live location with my trusted contact</span><span class="xs muted">Only while a game is on · stops automatically</span></span><span class="sw {{c_live}}"></span></button><button class="row" style="width:100%;min-height:56px;text-align:left;padding:6px 0" onClick="{{t_checkin}}"><span class="grow"><span class="sm b" style="display:block">Safety check-in after games</span><span class="xs muted">We'll ask "All good?" 30 min after — no reply alerts your contact</span></span><span class="sw {{c_checkin}}"></span></button>
+ <button class="btn" style="background:#B91C1C;margin-top:10px;height:50px;flex:none" onClick="{{tSos}}"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></svg> Emergency help</button>
+ <sc-if value="{{sos}}" hint-placeholder-val="{{ false }}"><div class="card" style="padding:12px;margin-top:10px;border-color:#FECACA;background:#FEF2F2"><div class="sm b" style="color:#B91C1C">In the real app this calls 112</div><div class="xs muted" style="margin-top:2px">…and sends your live location to Ankit. Hold for 3 seconds to avoid accidental calls.</div><button class="lnk xs" style="min-height:32px" onClick="{{tSos}}">Dismiss</button></div></sc-if>
+
+ <div class="h2">Report &amp; block</div>
+ <p class="sm muted" style="margin:0;line-height:1.5">Anyone you report or block is hidden from you instantly. Our team reviews every report within 24 hours, and repeat offenders are removed.</p>
+ <button class="row" style="width:100%;min-height:48px;text-align:left" onClick="{{tRules}}"><span class="grow sm b">Community guidelines</span><span style="transform:rotate({{rulesRot}})"><svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+ <sc-if value="{{rules}}" hint-placeholder-val="{{ false }}"><div class="col sm muted" style="gap:6px;padding-bottom:16px">
+  <span>• Respect every player, whatever their gender, level or background</span><span>• Meet at the listed public venue — never ask for someone's home address</span>
+  <span>• No unwanted messages after someone says no</span><span>• Show up, or cancel at least 2 hours before</span></div></sc-if>
+ <div style="height:16px"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { id: false, mw: 0, inv: 1, sw: { pub: true, dist: true, live: true, checkin: true }, sos: false, rules: false }; }
+renderVals() {
+ const s = this.state, G = {"mw": 4, "inv": 3};
+ const MW = ['You may be matched with players of any gender.', 'You only see women-only games and invites from women.', 'You only see men-only games and invites from men.', 'You see groups with at least 2 women and 2 men.'];
+ const v = { trust: s.id ? 'High' : 'Good', noId: !s.id, idText: s.id ? 'ID check submitted · usually done in 1 hour' : 'ID not verified yet', idColor: s.id ? '#15803D' : '#9CA3AF', verifyId: () => this.setState({ id: true }),
+  mwNote: MW[s.mw], sos: s.sos, tSos: () => this.setState({ sos: !s.sos }), rules: s.rules, rulesRot: s.rules ? '90deg' : '0deg', tRules: () => this.setState({ rules: !s.rules }) };
+ Object.keys(G).forEach((g) => { for (let i = 0; i < G[g]; i++) { v[g + i] = s[g] === i ? 'on' : ''; v['p' + g + i] = () => this.setState({ [g]: i }); } });
+ Object.keys(s.sw).forEach((k) => { v['c_' + k] = s.sw[k] ? 'on' : ''; v['t_' + k] = () => this.setState({ sw: Object.assign({}, s.sw, { [k]: !s.sw[k] }) }); });
+ return v;
+}
+}
+</script>
+</body>
+</html>

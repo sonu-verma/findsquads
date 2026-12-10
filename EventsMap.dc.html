@@ -28,7 +28,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .tabs{display:flex;border-bottom:1px solid #E5E7EB}.tab{flex:1;text-align:center;padding:12px 4px;font-size:14px;color:#4B5563;border-bottom:2.5px solid transparent;min-height:44px}.tab.on{color:#15803D;font-weight:700;border-bottom-color:#15803D}
 .seg{display:flex;background:#F3F4F6;border-radius:12px;padding:4px}.seg a,.seg button{flex:1;text-align:center;padding:9px;border-radius:9px;font-size:14px;color:#374151}.seg .on{background:#15803D;color:#fff;font-weight:600}
 .pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:600;white-space:nowrap}.pb{background:#DBEAFE;color:#1E40AF}.pg{background:#DCFCE7;color:#166534}.py{background:#FEF3C7;color:#92400E}.pp{background:#EDE9FE;color:#5B21B6}.pk{background:#F3F4F6;color:#374151}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:13px;background:#fff;white-space:nowrap;flex:none}.chip.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:600}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}.chips::-webkit-scrollbar{display:none}.chips{scrollbar-width:none}.chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid #D1D5DB;border-radius:10px;font-size:13px;background:#fff;white-space:nowrap;flex:none}.chip.on{border-color:#15803D;background:#ECFDF3;color:#15803D;font-weight:600}
 .ph{display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.92);flex:none;overflow:hidden}
 .av{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
 .field{display:flex;align-items:center;gap:10px;min-height:48px;border:1px solid #D1D5DB;border-radius:10px;padding:0 12px;font-size:14px;background:#fff;width:100%;color:#111827}.field input,.field select,.field textarea{border:0;outline:0;flex:1;font:inherit;background:transparent;min-width:0;color:inherit}.field textarea{resize:none;padding:12px 0;height:84px}
@@ -38,6 +38,11 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 .tick{position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:11px;background:#15803D;color:#fff;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
 .sw{width:46px;height:28px;border-radius:14px;background:#D1D5DB;position:relative;flex:none}.sw::after{content:"";position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:10px;background:#fff}.sw.on{background:#15803D}.sw.on::after{left:22px}
 .steps{display:flex;gap:6px;justify-content:center;padding:0 0 12px}.steps i{width:48px;height:4px;border-radius:2px;background:#E5E7EB}.steps i.on{background:#15803D}
+.nav .mapc{gap:3px;margin-top:-26px;color:#15803D;font-weight:700;min-height:0}.nav .mapc.on span:last-child{text-decoration:underline;text-underline-offset:3px}
+.mapo{position:relative;width:60px;height:60px;border-radius:30px;background:linear-gradient(140deg,#22C55E,#15803D 70%);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 16px rgba(21,128,61,.35);border:4px solid #fff}
+.mapo .ic{width:26px;height:26px}.pulse{position:absolute;inset:-5px;border-radius:50%;border:2px solid #22C55E;animation:pl 1.8s ease-out infinite;pointer-events:none}
+@keyframes pl{0%{transform:scale(.95);opacity:.9}100%{transform:scale(1.4);opacity:0}}@media (prefers-reduced-motion:reduce){.pulse{animation:none;opacity:.5}}
+.mbadge{position:absolute;top:-7px;right:-12px;background:#DC2626;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;border-radius:8px;padding:2px 5px;border:2px solid #fff}
 .qa{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:500}.qa span.q{width:60px;height:60px;border-radius:16px;background:#ECFDF3;color:#15803D;display:flex;align-items:center;justify-content:center}
 .sport{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;flex:none;width:64px}.sport span.q{width:52px;height:52px;border-radius:26px;background:#F3F4F6;display:flex;align-items:center;justify-content:center;color:#15803D}
 .sep{height:1px;background:#E5E7EB;margin:14px 0}.star{color:#D97706}
@@ -49,7 +54,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
 </helmet>
 <div class="app">
 <div class="hdr"><a class="ib" href="Home.dc.html" aria-label="Back"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></a><h1>Events on Map</h1><a class="ib" href="NearbyEvents.dc.html" aria-label="List view"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg></a></div>
-<div style="padding:0 20px 10px"><div class="seg"><button class="on">Events</button><a href="Clubs.dc.html">Clubs</a><a href="Venues.dc.html">Venues</a></div>
+<div style="padding:0 20px 10px"><div class="seg"><a href="ActiveMap.dc.html">Players</a><button class="on">Events</button><a href="Clubs.dc.html">Clubs</a><a href="Venues.dc.html">Venues</a></div>
  <div class="chips" style="margin-top:10px"><button class="chip">Basketball <svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="chip">Within {{radius}} <svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><button class="chip">Today <svg class="ic s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
 <div style="flex:1;position:relative;background:#E8F3EA;overflow:hidden">
  <svg viewBox="0 0 390 420" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true">
@@ -70,7 +75,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:po
    <button class="ib" aria-label="Close preview" onClick="{{clear}}" style="margin:-10px -10px 0 0"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <a class="btn" href="{{sel.href}}" style="margin-top:12px;flex:none;height:46px">View Details</a>
  </div>
-</sc-if><nav class="nav"><a href="Home.dc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Home</span></a><a class="on" href="Discover.dc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Discover</span></a><a class="fab" href="CreateSport.dc.html" aria-label="Create activity"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a><a href="MyActivities.dc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Activities</span></a><a href="MyProfile.dc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profile</span></a></nav>
+</sc-if><nav class="nav"><a href="Home.dc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Home</span></a><a class="on" href="Discover.dc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Discover</span></a><a class="mapc" href="ActiveMap.dc.html" aria-label="Nearby map, live games near you"><span class="mapo"><i class="pulse" aria-hidden="true"></i><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><b class="mbadge">LIVE</b></span><span>Nearby</span></a><a href="MyActivities.dc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Activities</span></a><a href="MyProfile.dc.html"><svg class="ic " viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>Profile</span></a></nav>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
@@ -78,7 +83,7 @@ class Component extends DCLogic {
 constructor(props) { super(props); this.state = { sel: -1, r: 2 }; }
 renderVals() {
  const ev = [
-  { title: 'Weekend Beach Basketball', place: '2.4 km away · Marina Beach', when: 'Sat, 10 Aug · 5:00 PM', spots: '12 joined · 8 spots left', href: 'ActivityDetail.dc.html' },
+  { title: 'Weekend Park Basketball', place: '2.4 km away · Cubbon Park Courts', when: 'Sat, 10 Aug · 5:00 PM', spots: '12 joined · 8 spots left', href: 'ActivityDetail.dc.html' },
   { title: 'Basketball at Central Turf', place: '3.8 km · Central Sports', when: 'Today · 7:00 PM', spots: '6 joined · 4 spots left', href: 'ActivityDetail.dc.html' },
   { title: 'Morning Cricket Club', place: '2.8 km · Indiranagar', when: 'Daily · 6:00 AM', spots: '326 members', href: 'ClubDetail.dc.html' },
   { title: 'Sunday Football', place: '4.2 km · Central Turf', when: 'Sun, 11 Aug · 7:00 AM', spots: '8 joined · 6 spots left', href: 'ActivityDetail.dc.html' },
